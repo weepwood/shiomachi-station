@@ -1,10 +1,16 @@
-# 潮待駅 · 17:12 的海上列车　第五版
+# 潮待駅 · 17:12 的海上列车
+
+[播放 72 秒动画](https://weepwood.github.io/shiomachi-station/) · [第一人称漫步](https://weepwood.github.io/shiomachi-station/?spot=link&t=20.5&controls=1) · [第四版与第五版画面对比](https://weepwood.github.io/shiomachi-station/compare.html?shot=10) · [性能测试](PERFORMANCE.md)
+
+![樱树旁，松石绿电车停在海面上的轨道上](assets/compare/00-v5.jpg)
 
 雨后的海面上，两节松石绿电车沿银色的轨顶驶来。到站时，树影落在长椅和蓝伞上。等门打开，隔着空车厢能看到白帆从另一侧窗前经过。
 
+## 本地运行
+
 在 Mac 上解压，双击 **启动潮待駅.command**，等浏览器打开。单击画面可开启海浪与机械声并调出控制条。鼠标移出后，控制条会自行淡出。按 **H** 可以隐藏或重新固定它。关闭服务时，在对应的终端窗口按 Control + C。
 
-这是独立的 Three.js 场景。网页用到的运行库、美术素材与着色器都在本目录内。需要 Python 3 和开启硬件加速的 WebGL 2 浏览器。直接双击主页面会遇到浏览器的模块加载限制。运行网页无需 Blender 或 Node.js。
+这是独立的 Three.js 场景。网页用到的运行库、美术素材与着色器都在本目录内。需要 Python 3 和开启硬件加速的 WebGL 2 浏览器。直接双击主页面会遇到浏览器的模块加载限制。运行网页无需 Blender 或 Node.js。GitHub Pages 从 `main` 分支根目录提供静态站点，`.nojekyll` 保留模块和资源的原始路径。
 
 如需固定地址，可在工程目录运行下方命令，访问 [本机车站](http://127.0.0.1:8751/index.html)。推荐横屏观看。
 
@@ -14,15 +20,15 @@ python3 -m http.server 8751 --bind 127.0.0.1
 
 ## 先试这几个镜头
 
-- [穿过两节客室](index.html?spot=link&t=20.5&controls=1)　朝「2 号車 へ」按住 W。跨过踏板，再走过车门，就到了二号车的长椅旁。拖动镜头看向想看的窗外，按 **B** 会坐在身后的空座上。再按 B 或移动即可起身。
-- [坐着看海](index.html?spot=seat&t=53&controls=1)　按空格看白帆和小岛滑过车窗。[坐着望山](index.html?spot=coastSeat&t=52&controls=1) 可以从另一节车看山城。列车开始移动后仍可以起身穿过贯通道。
-- [步桥望山城](index.html?spot=pier&t=20.5&controls=1)　W 沿桥往岸边，S 返回站台。回程可从「选择镜头」切换到[长椅看樱花](index.html?spot=blossom&t=35&controls=1)或[西侧售货机](index.html?spot=west&t=20.5&controls=1)。
-- [走进车厢](index.html?mode=walk&t=20.5&controls=1)　也可从「选择镜头」里选「车门前步行上车」。画面停在车门全开的时刻。按住 W 约两秒半穿过车门，松开后拖动鼠标环顾四周。按空格继续播放，或把进度拖到第 50 秒，站在车里看站台远去。
-- [车外跟拍](index.html?mode=follow&controls=1)　开场就跟着车头走。左键拖向车侧，按空格暂停，再拉动时间轴。镜头会保留相对列车的距离与角度。
-- [进站时的客室](index.html?mode=ride&controls=1)　拖动转身，观察窗外的铁路和靠站过程。车内模式将视点限制在过道。按 V 可以自由进出车厢。
-- [停准瞬间](index.html?t=16)　双击车头会靠近联结器和前灯。按住 Shift 双击轮对，可选择自己的观察中心。按空格继续，不会丢掉机位。
-- [树下近景](index.html?t=37.8)　按左方括号退回三秒，再按空格。焦点由树干拉到迎风的垂枝上，背景逐渐虚化。
-- [十七组同机位对照](compare.html)　拖动分界线查看第四版和第五版。两侧使用相同的镜头参数和时间。最后七组取自实际漫步时记录的机位，推荐[步桥](compare.html?shot=10)、[客室](compare.html?shot=11)、[贯通道](compare.html?shot=12)和[低枝](compare.html?shot=13)。对照页内嵌所有图片，可直接打开。
+- [穿过两节客室](https://weepwood.github.io/shiomachi-station/index.html?spot=link&t=20.5&controls=1)　朝「2 号車 へ」按住 W。跨过踏板，再走过车门，就到了二号车的长椅旁。拖动镜头看向想看的窗外，按 **B** 会坐在身后的空座上。再按 B 或移动即可起身。
+- [坐着看海](https://weepwood.github.io/shiomachi-station/index.html?spot=seat&t=53&controls=1)　按空格看白帆和小岛滑过车窗。[坐着望山](https://weepwood.github.io/shiomachi-station/index.html?spot=coastSeat&t=52&controls=1) 可以从另一节车看山城。列车开始移动后仍可以起身穿过贯通道。
+- [步桥望山城](https://weepwood.github.io/shiomachi-station/index.html?spot=pier&t=20.5&controls=1)　W 沿桥往岸边，S 返回站台。回程可从「选择镜头」切换到[长椅看樱花](https://weepwood.github.io/shiomachi-station/index.html?spot=blossom&t=35&controls=1)或[西侧售货机](https://weepwood.github.io/shiomachi-station/index.html?spot=west&t=20.5&controls=1)。
+- [走进车厢](https://weepwood.github.io/shiomachi-station/index.html?mode=walk&t=20.5&controls=1)　也可从「选择镜头」里选「车门前步行上车」。画面停在车门全开的时刻。按住 W 约两秒半穿过车门，松开后拖动鼠标环顾四周。按空格继续播放，或把进度拖到第 50 秒，站在车里看站台远去。
+- [车外跟拍](https://weepwood.github.io/shiomachi-station/index.html?mode=follow&controls=1)　开场就跟着车头走。左键拖向车侧，按空格暂停，再拉动时间轴。镜头会保留相对列车的距离与角度。
+- [进站时的客室](https://weepwood.github.io/shiomachi-station/index.html?mode=ride&controls=1)　拖动转身，观察窗外的铁路和靠站过程。车内模式将视点限制在过道。按 V 可以自由进出车厢。
+- [停准瞬间](https://weepwood.github.io/shiomachi-station/index.html?t=16)　双击车头会靠近联结器和前灯。按住 Shift 双击轮对，可选择自己的观察中心。按空格继续，不会丢掉机位。
+- [树下近景](https://weepwood.github.io/shiomachi-station/index.html?t=37.8)　按左方括号退回三秒，再按空格。焦点由树干拉到迎风的垂枝上，背景逐渐虚化。
+- [十七组同机位对照](https://weepwood.github.io/shiomachi-station/compare.html)　拖动分界线查看第四版和第五版。两侧使用相同的镜头参数和时间。最后七组取自实际漫步时记录的机位，推荐[步桥](https://weepwood.github.io/shiomachi-station/compare.html?shot=10)、[客室](https://weepwood.github.io/shiomachi-station/compare.html?shot=11)、[贯通道](https://weepwood.github.io/shiomachi-station/compare.html?shot=12)和[低枝](https://weepwood.github.io/shiomachi-station/compare.html?shot=13)。对照页按需读取每组图片。离线时请将 `assets/compare/` 和 `compare.html` 一起保留。
 
 ## 镜头、回放和照片
 
@@ -54,13 +60,7 @@ python3 -m http.server 8751 --bind 127.0.0.1
 
 地址可以带 `?t=20.5` 指定暂停时间，带 `?mode=walk`、`?mode=follow`、`?mode=ride` 或 `?mode=fly` 指定起始镜头。`?spot=saloon`、`link`、`seat`、`coastSeat`、`cab`、`blossom`、`pier`、`west` 可直接指定漫步起点。它们优先于 `mode`。添加 `&controls=1` 显示控制条。声音为原创的程序合成环境声与机械拟音，无配乐。
 
-## 两段预览影片
-
-两段 MP4 与工程压缩包分开放置。`潮待駅-第一人称漫步.mp4` 长 44 秒，使用 1080p、每秒 30 帧，从站台走到樱花树下、步桥望山、上车、穿过贯通道，再从驾驶室外和两侧座位看列车离站。这段短片使用网页里的漫步控制器，分段切换起点，含 7 个章节。
-
-`潮待駅-海上列车.mp4` 长 72 秒，完整呈现以下自动运镜和列车动作。
-
-### 72 秒的运镜与动作
+## 72 秒的运镜与动作
 
 | 秒数 | 画面 |
 | --- | --- |
@@ -89,9 +89,9 @@ python3 -m http.server 8751 --bind 127.0.0.1
 
 - `timetable.js` 定义车辆位置、速度、门和所有镜头。场景用米和秒。Y 向上，车向正 X 行驶，站台位于正 Z。轨顶高 0.07 米，轮半径 0.41 米。停车时车头 X 为 18.3 米，四个门中心 X 为 −14、−4.6、4.6 和 14 米。
 - `train.js`、`carriage.js`、`interior.js` 和 `journey.js` 生成车身、转向架、轮对、弓架、驾驶室、门窗与客室。车轮由路程驱动，车身、吊环、雨刷和门灯各有独立动作。
-- `stage.js` 和 `tide.js` 负责镜像相机、水下深度采样、折射、吸收、焦散、波光与轮廓处理。`glass.js` 按可见性调度车窗反射并绘制玻璃，`film.js` 做边缘柔化、高光扩散与颜色调整。水下近轨基础从上方预绘，列车倒影随镜像相机实时更新。调浅水透明度时，先看片尾贴轨镜头，再对照第 16 秒低角度倒影。
-- `studio.js` 定义绘画材质、网格合批和标牌绘制。`line.js`、`platform.js` 与 `stop.js`、`spring.js`、`sakura.js` 与 `corolla.js`、`coast.js`、`headlands.js`、`village.js` 与 `grove.js`、`sky.js` 分别负责线路、站台设施、樱花、远岸和云层。环形天空由 [C++ 绘制程序](source/sky.cpp) 离线生成，源文件首部有重建命令。网页直接加载本地 `assets/sky.png`。
-- `main.js` 管理时钟与导出。`navigator.js` 和 `walk.js` 负责镜头运动与步行碰撞，`panel.js`、`selector.js` 与 `view.css` 负责控制台和菜单。`ambient.js` 负责 Web Audio 的环境声和机械拟音。`vendor/` 内含 Three.js r180 及两个配套模块，授权条款见 [LICENSE](vendor/LICENSE)。
+- `stage.js` 和 `tide.js` 负责镜像相机、水下深度采样、折射、吸收、焦散、波光与轮廓处理。`visibility.js` 排除完全在画面或反射面之外的几何体，`glass.js` 按可见性调度车窗反射并绘制玻璃，`film.js` 做边缘柔化、高光扩散与颜色调整。水下近轨基础从上方预绘，列车倒影随镜像相机实时更新。调浅水透明度时，先看片尾贴轨镜头，再对照第 16 秒低角度倒影。
+- `studio.js` 定义绘画材质、网格合批和标牌绘制。`line.js`、`platform.js` 与 `stop.js`、`spring.js`、`sakura.js` 与 `corolla.js`、`coast.js`、`headlands.js`、`village.js` 与 `grove.js`、`sky.js` 分别负责线路、站台设施、樱花、远岸和云层。环形天空由 [C++ 绘制程序](source/sky.cpp) 离线生成，源文件首部有重建命令。网页直接加载本地 `assets/sky.webp`。
+- `main.js` 管理时钟与导出。`navigator.js` 和 `walk.js` 负责镜头运动与步行碰撞，`panel.js`、`selector.js` 与 `view.css` 负责控制台和菜单。`ambient.js` 负责 Web Audio 的环境声和机械拟音。`vendor/` 内含 Three.js r180 及 RoundedBoxGeometry 模块，授权条款见 [LICENSE](vendor/LICENSE)。
 
 ### 在 Blender 里改车
 
@@ -135,13 +135,13 @@ try {
 }
 ```
 
-60 fps 共 4320 帧，索引为 0 至 4319。3 fps 共 216 帧，索引为 0 至 215。导出按视口的 CSS 像素尺寸渲染，按第 i 帧对应的 i / fps 秒采样，不跟随实际等待时间。导出期间静音，end 恢复此前的交互与运镜。随工程另附的自动运镜预览片为 1920 × 1080、60 fps、72 秒，使用同一套合成拟音。支持 MP4 章节的播放器还可通过 11 个中文章节跳转。
+60 fps 共 4320 帧，索引为 0 至 4319。3 fps 共 216 帧，索引为 0 至 215。导出按视口的 CSS 像素尺寸渲染，按第 i 帧对应的 i / fps 秒采样，不跟随实际等待时间。导出期间静音，end 恢复此前的交互与运镜。可按 1920 × 1080、60 fps 录制 72 秒自动运镜。视频另行导出，网页会实时绘制场景。
 
 ## 测试与边界
 
 - 以每秒 60 次的时间步长检查了 4320 组运动数据。8 个轮对都满足滚动距离和轨顶接触条件，8 扇外海侧车门保持关闭。停车 2040 个采样点的列车根节点均无位移。两架受电弓接触条中心的标高误差均小于 0.1 毫米。数据对应动画模型。
-- 本机 Apple M4，Chromium 无头浏览器，ANGLE Metal 后端。1920 × 1080 的连续播放测到 4303 个画面，平均约 59.9 帧/秒，95% 的帧间隔不超过 21.1 毫秒。设备、浏览器和显示尺寸都会影响实时速度。 本轮最长单帧间隔为 37.7 毫秒。
-- 1080p 按 60 fps 离线逐帧检查 4320 帧。1080p 和 3840 × 2160 都在 216 个共同时间点比较了 3 fps 与 60 fps 的像素校验值。各自分辨率内的结果一致。4K 做了抽样，没有做全片 4K 实时播放保证。
+- v5.1 的性能结果、画质验证和复现步骤见 [性能测试](PERFORMANCE.md)。
+- 第五版基线在 1080p 按 60 fps 离线逐帧检查 4320 帧。1080p 和 3840 × 2160 都在 216 个共同时间点比较了 3 fps 与 60 fps 的像素校验值。各自分辨率内的结果一致。4K 做了抽样，没有做全片 4K 实时播放保证。
 - 在桌面浏览器检查了关门时的站台边界、开门后的上下车、跨车厢行走、落座和起身、随车移动、镜头收藏与恢复、菜单键盘操作及 320 至 1440 像素的布局。用模拟触屏检查了转向、捏合、摇杆和横竖屏切换。手机真机性能仍需实际体验。
 - 常规播放的内部绘制面积约以 310 万像素为上限。玻璃采用局部平面反射，未模拟车身细微侧倾造成的反射变化或多次镜面互反。车窗和水面的镜像缓冲分辨率低于主画面，极端斜角可见边缘淡出或微小闪烁。远景适合从沿线观看。
 - 漫步使用简化的地面与障碍轮廓，覆盖站台、步桥至岸边和两节客室。山坡街区作为远景，未开放入户或沿街步行。驾驶室可隔窗参观。自由飞行仍可穿越物体，适合寻找特殊机位。
