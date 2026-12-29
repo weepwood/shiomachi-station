@@ -1,0 +1,14 @@
+.DS_Store
+*.blend[0-9]*
+*.zip
+*.mp4
+*.log
+*.pcm
+*.ppm
+train.json
+node_modules/
+__pycache__/
+.env*
+coverage/
+test-results/
+playwright-report/

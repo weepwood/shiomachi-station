@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>潮待駅 · 17:12 の海上列車 · 第五版</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./view.css" />
+    <style>
+      * {
+        margin: 0;
+      }
+      html,
+      body {
+        background: #b5e9ee;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <div id="stick" aria-hidden="true" hidden><i></i></div>
+    <aside id="console" aria-label="镜头和回放" hidden>
+      <div id="tips"></div>
+      <div class="tray">
+        <div class="row">
+          <button id="play" title="暂停或继续 (空格)" aria-label="暂停或继续"></button>
+          <button id="again" title="重播 (R)" aria-label="重播"></button>
+          <time id="now">00:00</time>
+          <input type="range" min="0" max="72" step="0.01" id="time" aria-label="回放进度" />
+          <time class="end">01:12</time>
+          <button id="speed" class="chooser" aria-label="播放速度"></button>
+          <button id="close" title="隐藏控制台 (H)" aria-label="隐藏控制台"></button>
+        </div>
+        <div class="row tools">
+          <button id="mode" class="chooser" aria-label="镜头模式"></button>
+          <button id="jump" class="chooser" aria-label="选择镜头"></button>
+          <label
+            >视角 <input id="lens" aria-label="垂直视角" type="range" min="18" max="122" step="1" /><span
+              id="fov"
+            ></span
+          ></label>
+        </div>
+        <div id="pad">
+          <button data-key="KeyA">←</button><button data-key="KeyW">前</button><button data-key="KeyS">后</button
+          ><button data-key="KeyD">→</button><button data-key="KeyE">升</button><button data-key="KeyQ">降</button>
+        </div>
+      </div>
+    </aside>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
