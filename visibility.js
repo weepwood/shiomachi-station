@@ -37,7 +37,9 @@ export function renderView(r, scene, cam, plane = null) {
       // Wind in studio.js displaces vertices by at most 6.4 cm per axis.
       bounds.expandByScalar(mesh.material.userData.bough ? 0.15 : 0.01);
       if (frustum.intersectsBox(bounds)) {
-        if (!plane) continue;
+        // Alpha-to-coverage softens the clip edge with fwidth. A nearly
+        // edge-on blossom can contribute even behind the mathematical plane.
+        if (!plane || mesh.material.alphaToCoverage) continue;
         const { min, max } = bounds,
           n = plane.normal;
         corner.set(n.x >= 0 ? max.x : min.x, n.y >= 0 ? max.y : min.y, n.z >= 0 ? max.z : min.z);
