@@ -1,5 +1,5 @@
 // 360-degree gouache cloud study for Shiomachi. Output is a binary PPM on stdout.
-// clang++ -std=c++17 -O3 source/sky.cpp -o /tmp/shiocloud && /tmp/shiocloud | ffmpeg -loglevel error -f image2pipe -vcodec ppm -i - -frames:v 1 -y assets/sky.png
+// clang++ -std=c++17 -O3 source/sky.cpp -o /tmp/shiocloud && /tmp/shiocloud | cwebp -quiet -lossless -exact -m 6 -q 100 -o assets/sky.webp -- -
 #include <cmath>
 #include <algorithm>
 #include <cstdio>

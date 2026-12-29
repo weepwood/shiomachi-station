@@ -136,6 +136,9 @@ export function poster(c, w, h) {
   letters(c, '青岬の夏', w * 0.5, h * 0.809, 0.176 * w, '#193e49');
   letters(c, '海 ま で 、 あ と 一 駅 。', w * 0.5, h * 0.929, 0.064 * w, '#96443c');
 }
+// The two colours share their geometry within a class. Keep each pivot
+// separate for ray casting, individual motion and the Blender export.
+const handles = new Map();
 export function furnish(p) {
   const g = group(p),
     straps = [];
@@ -212,6 +215,10 @@ export function furnish(p) {
       h.name = 'Handle';
       straps.push(h);
       const priority = (x > -3.96 && x < -1.99) || x > 5.47;
+      if (handles.has(priority)) {
+        for (const part of handles.get(priority)) h.add(part.clone());
+        continue;
+      }
       const grip = priority ? 0xffb857 : 0xfffada;
       for (let f of [-1, 1]) ball(h, grip, f * 0.08, -0.317, 0, 0.022);
       ball(h, grip, 0, -0.182, 0, 0.019);
@@ -221,6 +228,8 @@ export function furnish(p) {
       for (let f of [-1, 1]) rod(h, grip, [0, -0.182, 0], [f * 0.081, -0.317, 0], 0.017, mat, 10);
       for (let f of [-1, 1]) cyl(h, 0x864d2f, 0, -0.058, f * 0.019, 0.009, 0.005, 9, metal).rotation.x = PI / 2;
       rod(h, grip, [-0.08, -0.317, 0], [0.08, -0.317, 0], 0.022);
+      bake(h, false, false);
+      handles.set(priority, h.children);
     }
     for (let x of [-1.526, 1.696]) {
       // Suspended campaign cards with metal clips above the seats.
@@ -271,7 +280,6 @@ export function furnish(p) {
     print(g, -8.837, 2.524, k * 0.922, 0.507, 0.78, PI / 2, prints[idx], 'print' + idx, 336);
   }
   bake(g, true, false);
-  for (let h of straps) bake(h, false, false);
   on(({ t, swing, speed }) => {
     straps.forEach((h, j) => {
       h.rotation.z = (p.userData.rear ? -1 : 1) * swing * (1 + 0.11 * sin(j));

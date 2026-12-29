@@ -46,6 +46,8 @@ def mat(style,rgb,tag):
         img=bpy.data.images.load(str(f))
         img.pack()
         img.filepath='//textures/'+f.name
+        for packed in img.packed_files:
+            packed.filepath=img.filepath
         node=m.node_tree.nodes.new('ShaderNodeTexImage')
         node.location=(-550,360)
         node.image=img
@@ -118,6 +120,11 @@ for t,label in [(0,'海上追车'),(1.5,'制动'),(16,'潮待駅'),(17.8,'开门
 scene.frame_set(481)
 for screen in bpy.data.screens:
     for area in screen.areas:
+        for space in area.spaces:
+            if space.type=='FILE_BROWSER' and space.params:
+                # Clear the local directory including the unused part of the saved field.
+                space.params.directory=b'/'*900
+                space.params.directory=b'//'
         if area.type=='VIEW_3D':
             v=area.spaces.active
             v.overlay.show_overlays=False

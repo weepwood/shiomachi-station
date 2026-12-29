@@ -1,3 +1,4 @@
+import { renderView } from './visibility.js';
 import * as T from 'three';
 const film = new T.WebGLRenderTarget(1, 1, { depthBuffer: false });
 export const glassLayer = film.texture;
@@ -109,6 +110,55 @@ const plane = new T.Plane(),
 const bounds = new T.Box3(),
   frustum = new T.Frustum(),
   vp = new T.Matrix4();
+// Bound the area actually read by the glass shader. Keep the full texture
+// and projection: reducing viewport resolution would change the reflection.
+const panes = [],
+  extent = new T.Box3(),
+  normal = new T.Vector3(),
+  farthest = new T.Vector3();
+function visibleArea(scene, rt, matrix, axis, sign, secondary) {
+  if (!panes.length)
+    scene.traverse((mesh) => {
+      for (const pane of mesh.userData.panes ?? []) panes.push({ mesh, ...pane });
+    });
+  if (!panes.length) {
+    rt.scissorTest = false;
+    return true;
+  }
+  extent.makeEmpty();
+  const e = matrix.elements;
+  for (const { mesh, box, normal: n } of panes) {
+    normal.copy(n).transformDirection(mesh.matrixWorld);
+    if (axis === 'x' ? normal.x * sign < 0.78 : Math.abs(normal.z) < 0.94) continue;
+    bounds.copy(box).applyMatrix4(mesh.matrixWorld).expandByScalar(0.005);
+    if (axis === 'z') {
+      const k = u.flank.value;
+      if (Math.max(bounds.max.z * k, bounds.min.z * k) < 1.11) continue;
+      if (secondary && Math.min(bounds.max.z * k, bounds.min.z * k) > 1.35) continue;
+    }
+    if (!frustum.intersectsBox(bounds)) continue;
+    // A pane straddling the reflected eye cannot be bounded after division.
+    const { min, max } = bounds;
+    farthest.set(e[3] < 0 ? max.x : min.x, e[7] < 0 ? max.y : min.y, e[11] < 0 ? max.z : min.z);
+    if (e[3] * farthest.x + e[7] * farthest.y + e[11] * farthest.z + e[15] < 0.01) {
+      rt.scissorTest = false;
+      return true;
+    }
+    extent.union(bounds.applyMatrix4(matrix));
+  }
+  if (extent.isEmpty()) return false;
+  // 0.047 * 0.092 UV bead distortion, a 0.0018 ghost and bilinear taps.
+  const { width: w, height: h } = rt;
+  const x = Math.max(0, Math.floor((0.492 + 0.5 * extent.min.x) * w) - 2);
+  const y = Math.max(0, Math.floor((0.492 + 0.5 * extent.min.y) * h) - 2);
+  const right = Math.min(w, Math.ceil((0.508 + 0.5 * extent.max.x) * w) + 2);
+  const top = Math.min(h, Math.ceil((0.508 + 0.5 * extent.max.y) * h) + 2);
+  if (x >= right || y >= top) return false;
+  rt.scissor.set(x, y, right - x, top - y);
+  rt.scissorTest = true;
+  return true;
+}
+
 // Axial reflection and world clipping share the same plane. Use the saloon
 // layer for the view from inside, the surrounding landscape layer outside.
 function project(i, r, eye, scene, axis, at, sign, inside) {
@@ -125,12 +175,13 @@ function project(i, r, eye, scene, axis, at, sign, inside) {
   cam.lookAt(look.add(cam.position));
   cam.updateMatrixWorld();
   matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  if (!visibleArea(scene, rt, matrix, axis, sign, i === 1)) return;
   plane.normal.set(0, 0, 0);
   plane.normal[axis] = sign;
   plane.constant = -at * sign - (inside ? 0.104 : 0.027);
   r.clippingPlanes = [plane];
   r.setRenderTarget(rt);
-  r.render(scene, cam);
+  renderView(r, scene, cam, plane);
   r.clippingPlanes = [];
 }
 export function drawGlass(r, camera, scene, pass, pan, t, s) {

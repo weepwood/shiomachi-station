@@ -1,3 +1,4 @@
+import { indexBatches, renderView } from './visibility.js';
 import { filmSize, developFrame } from './film.js';
 import { glassSize, drawGlass, glassLayer } from './glass.js';
 import { tide } from './tide.js';
@@ -38,6 +39,13 @@ bedCam.lookAt(0, 0, 0);
 bedCam.layers.set(2);
 const bed = new T.WebGLRenderTarget(4096, 560, { depthTexture: new T.DepthTexture(4096, 560) });
 let ready = false;
+// Every scene pass uses the same world transforms. Update after animation
+// and light placement, once before any of the mirrors can read them.
+scene.matrixWorldAutoUpdate = false;
+let shadowTime = NaN,
+  shadowX = NaN,
+  shadowZ = NaN;
+const reflectedDirection = V();
 const post = new T.Scene(),
   eye = new T.OrthographicCamera(-1, 1, 1, -1, 0, 2);
 const uniforms = {
@@ -153,6 +161,8 @@ const clip = new T.Plane(V(0, 1, 0), -0.018);
 export function draw(t) {
   if (!ready) {
     time.value = 0;
+    scene.updateMatrixWorld(true);
+    indexBatches(scene);
     r.shadowMap.enabled = false;
     r.setRenderTarget(bed);
     r.render(scene, bedCam);
@@ -179,14 +189,20 @@ export function draw(t) {
   const z = T.MathUtils.clamp(camera.position.z - 15, 0, 74);
   key.position.set(36 + x, 36, -37 + z);
   key.target.position.set(x, 0, z);
-  r.shadowMap.needsUpdate = true;
+  scene.updateMatrixWorld();
+  // Shadows depend on time (including wind) and the light's moving bounds.
+  // Looking around a frozen frame does not change either input.
+  r.shadowMap.needsUpdate = !key.shadow.map || shadowTime !== t || shadowX !== x || shadowZ !== z;
+  shadowTime = t;
+  shadowX = x;
+  shadowZ = z;
   mirror.copy(camera);
   // A padded frustum retains reflected detail at oblique viewing angles.
   mirror.zoom *= 0.835;
   mirror.updateProjectionMatrix();
   mirror.layers.set(1);
   mirror.position.y *= -1;
-  const look = camera.getWorldDirection(V());
+  const look = camera.getWorldDirection(reflectedDirection);
   look.y *= -1;
   mirror.up.set(0, 1, 0).applyQuaternion(camera.quaternion);
   mirror.up.y *= -1;
@@ -195,10 +211,10 @@ export function draw(t) {
   uniforms.mir.value.multiplyMatrices(mirror.projectionMatrix, mirror.matrixWorldInverse);
   r.clippingPlanes = [clip];
   r.setRenderTarget(sea);
-  r.render(scene, mirror);
+  renderView(r, scene, mirror, clip);
   r.clippingPlanes = [];
   r.setRenderTarget(pass);
-  r.render(scene, camera);
+  renderView(r, scene, camera);
   drawGlass(r, camera, scene, pass, uniforms.pan.value, t, sample);
   developFrame(r, post, eye, pass.depthTexture, camera.userData.focus);
 }

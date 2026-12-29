@@ -64,7 +64,8 @@ export function panel(player, nav, camera, qs) {
       }, 3600);
   }
   function refresh() {
-    stick.hidden = nav.mode !== 'walk' || player.external;
+    const hideStick = nav.mode !== 'walk' || player.external;
+    if (stick.hidden !== hideStick) stick.hidden = hideStick;
     bar.classList.toggle('walking', nav.mode === 'walk');
     if (!open) return;
     if ($('play').dataset.play !== String(player.paused)) {
@@ -72,14 +73,16 @@ export function panel(player, nav, camera, qs) {
       $('play').dataset.play = String(player.paused);
       $('play').setAttribute('aria-label', player.paused ? '继续播放' : '暂停播放');
     }
-    $('now').textContent = clock(player.t);
+    const stamp = clock(player.t);
+    if ($('now').textContent !== stamp) $('now').textContent = stamp;
     if (!scrub) time.value = player.t;
-    $('mode').value = nav.mode;
-    $('speed').value = String(player.rate);
+    if ($('mode').value !== nav.mode) $('mode').value = nav.mode;
+    if ($('speed').value !== String(player.rate)) $('speed').value = String(player.rate);
     buttonLabel($('mode'), modes.find(([id]) => id === nav.mode)[1], nav.mode);
     buttonLabel($('speed'), player.rate + '×');
-    lens.value = camera.fov;
-    $('fov').textContent = Math.round(camera.fov) + '°';
+    const degrees = Math.round(camera.fov);
+    if (+lens.value !== degrees) lens.value = degrees;
+    if ($('fov').textContent !== degrees + '°') $('fov').textContent = degrees + '°';
     const tip =
       nav.mode === 'walk'
         ? nav.hint() + (nav.freeLook ? ' · 移动鼠标转头 · L 退出' : ' · WASD 移动 · L 自由转头')

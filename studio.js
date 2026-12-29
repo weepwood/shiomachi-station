@@ -42,6 +42,7 @@ export function windDepth(mesh) {
 }
 export function ink(style = '', params = {}) {
   const m = new T.MeshLambertMaterial({ vertexColors: true, ...params });
+  m.userData.branchUV = style === 'bark';
   m.userData.bough = ['flower', 'bark', 'silk'].includes(style);
   m.customProgramCacheKey = () => style;
   m.onBeforeCompile = (s) => {
@@ -395,8 +396,9 @@ export function bake(g, cast = true, reflect = true) {
     const P = new Float32Array(3 * n),
       C = new Float32Array(3 * n),
       N = new Float32Array(3 * n),
-      U = new Float32Array(2 * n),
+      U = m.map || m.userData.branchUV ? new Float32Array(2 * n) : null,
       I = n < 65536 ? new Uint16Array(k) : new Uint32Array(k);
+    const panes = m === glaze ? [] : null;
     let vi = 0,
       idx = 0;
     for (let o of list) {
@@ -415,20 +417,30 @@ export function bake(g, cast = true, reflect = true) {
           .toArray(N, off * 3);
         if (a.color) B.fromBufferAttribute(a.color, j).toArray(C, off * 3);
         else color.toArray(C, off * 3);
-        if (a.uv) {
+        if (U && a.uv) {
           U[off * 2] = a.uv.getX(j);
           U[off * 2 + 1] = a.uv.getY(j);
         }
       }
       for (let j = 0; j < (index?.count ?? a.position.count); j++) I[idx++] = vi + (index ? index.getX(j) : j);
+      // Each source glass shape is a single flat pane. Preserve the exact
+      // per-pane bounds even though the draw itself is merged by material.
+      if (panes) {
+        const box = new T.Box3();
+        for (let j = vi; j < vi + a.position.count; j++) box.expandByPoint(A.fromArray(P, 3 * j));
+        panes.push({ box, normal: V().fromArray(N, 3 * vi) });
+      }
       vi += a.position.count;
     }
     const geo = new T.BufferGeometry();
     for (let [name, data] of Object.entries({ position: P, normal: N, color: C, uv: U }))
-      geo.setAttribute(name, new T.BufferAttribute(data, name === 'uv' ? 2 : 3));
+      if (data) geo.setAttribute(name, new T.BufferAttribute(data, name === 'uv' ? 2 : 3));
     geo.setIndex(new T.BufferAttribute(I, 1));
     let o = new T.Mesh(geo, m);
-    if (m === glaze) o.layers.set(4);
+    if (panes) {
+      o.layers.set(4);
+      o.userData.panes = panes;
+    }
     o.castShadow = cast && !m.transparent && !m.isMeshBasicMaterial;
     o.receiveShadow = true;
     if (m.userData.bough) windDepth(o);

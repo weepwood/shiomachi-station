@@ -51,7 +51,8 @@ const player = {
     last = performance.now();
   },
 };
-let last = 0,
+let lastPose = NaN,
+  last = 0,
   saved = null,
   rate = 60;
 const nav = navigation(r.domElement, camera, cars, player, unlock, () => ui.show());
@@ -60,7 +61,12 @@ function render(dt = 0) {
   const sample = player.sample();
   nav.update(sample, dt);
   if (!player.dirty) return;
-  for (const f of updates) f(sample);
+  // Changing the view of a paused frame must not re-upload the petals or
+  // animate the train. A model export may pose the rig between frames.
+  if (lastPose !== player.t || player.external) {
+    for (const f of updates) f(sample);
+    lastPose = player.external ? NaN : player.t;
+  }
   draw(player.t);
   if (!player.paused && !player.external) listen(sample, camera.position);
   else hush();
